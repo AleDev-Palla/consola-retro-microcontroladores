@@ -7,6 +7,7 @@ Proyecto de Microcontroladores, grupo 1809. Este repositorio reúne los archivos
 - `Controller_ASM_Code/`: código del PIC16F887 en ensamblador.
 - `Main_C_Code/Simulacion_Control/`: programa C++/Arduino usado en la prueba de controles de Proteus con ST7789.
 - `Main_C_Code/Juegos_Web/`: versión posterior con Tetris, Snake y Asteroids y pantalla virtual en un navegador.
+- `Main_C_Code/Pruebas_TFT/`: bocetos de diagnóstico y configuraciones de la pantalla que se probaron antes de pasar a Wi-Fi.
 - `Simulacion/`: proyecto de Proteus y sus dos archivos HEX de la prueba de controles.
 - `Evidencias/`: capturas de la prueba y del esquema.
 - `Documentacion/`: los cinco documentos del proyecto.
@@ -28,7 +29,13 @@ El PIC transmite por UART una trama de siete bytes sin esperar una solicitud. Po
 3. Para la prueba simulada, abrir `sketch_nov4a.ino` en Arduino IDE con la placa TEP correspondiente y las bibliotecas Adafruit GFX y Adafruit ST7735/ST7789. El HEX simulado se genera para el modelo TEP, no para la placa física.
 4. Para la versión de juegos, abrir `LecturaSDA0.ino`, seleccionar la placa ESP32 Dev Module y sus bibliotecas WiFi, WebServer y Wire. Sustituir localmente `CAMBIAR_CLAVE_WIFI` por una clave propia antes de usar el punto de acceso. La clave encontrada en el archivo original fue sustituida en esta copia para no guardarla en el repositorio.
 
-Antes de unir físicamente PIC y ESP32, comprobar alimentación, tierra común y niveles de la línea PIC TX hacia ESP32 RX; una señal de 5 V requiere adaptación para el GPIO del ESP32. Faltan el esquemático eléctrico final, sus datos completos, fotografías del montaje y pruebas físicas.
+## Montaje de la entrega
+
+La carcasa se armó con cartón reciclado y pulsadores recuperados. El circuito se montó en una PCB perforada. El cargador UNIT tomó energía de una pila 18650 y su salida de 5 V alimentó el PIC y la placa ESP32 por dos ramales. El ESP32 leyó el monitor de batería por I²C (GPIO21/22, MAX17048 en 0x36) para mostrar el porcentaje y el voltaje en el navegador.
+
+La TFT física dejó de funcionar después de varias pruebas y la salida del juego pasó a Wi-Fi. En la entrega hubo reinicios por conexiones que se tocaban cerca de la bocina. La revisión posterior encontró también el cableado invertido de la bocina. Los informes de Arquitectura, Integración y Reporte documentan estos puntos.
+
+Para reproducir el montaje, comprobar tierra común y niveles de la línea PIC TX a ESP32 RX. Una señal de 5 V requiere adaptación para el GPIO del ESP32.
 
 ## Historial
 
